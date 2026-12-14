@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Codex Profile Card Editor</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <h1><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="1" y="17" width="6.5" height="6.5" rx="1.4" opacity="1"/><rect x="9" y="9" width="6.5" height="6.5" rx="1.4" opacity="1"/><rect x="9" y="17" width="6.5" height="6.5" rx="1.4" opacity="0.6"/><rect x="17" y="1" width="6.5" height="6.5" rx="1.4" opacity="1"/><rect x="17" y="9" width="6.5" height="6.5" rx="1.4" opacity="0.6"/><rect x="17" y="17" width="6.5" height="6.5" rx="1.4" opacity="0.6"/><rect x="1" y="9" width="6.5" height="6.5" rx="1.4" opacity="0.6"/></g></svg> Codex Profile Card Editor</h1>
+      <div class="actions">
+        <span id="status" role="status">Loading…</span>
+        <button id="reset" class="subtle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg> Reset to defaults</button>
+        <button id="download" class="primary" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download PNG</button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap">
+    <p id="alert" class="problem" role="alert" hidden></p>
+    <main>
+      <aside>
+        <section>
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg> Profile</h2>
+          <label>Display name<input id="displayName" placeholder="Your display name" maxlength="80" autocomplete="off"></label>
+          <div class="pair">
+            <label>Username<input id="username" placeholder="@username" maxlength="96" autocomplete="off"></label>
+            <label>Plan<input id="plan" placeholder="Optional" maxlength="32" autocomplete="off"></label>
+          </div>
+          <div class="pair images">
+            <div class="art">
+              <button id="pick-avatar" class="tile" title="Choose a PNG or WebP" aria-label="Choose avatar image">
+                <span id="slot-avatar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span><img id="thumb-avatar" alt="" hidden>Avatar
+              </button>
+              <button id="clear-avatar" class="clear" aria-label="Remove avatar" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+              <input id="avatar" type="file" accept="image/png,image/webp" hidden>
+            </div>
+            <div class="art">
+              <button id="pick-companion" class="tile" title="Choose a PNG or WebP" aria-label="Choose companion image">
+                <span id="slot-companion"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></span><img id="thumb-companion" alt="" hidden>Companion
+              </button>
+              <button id="clear-companion" class="clear" aria-label="Remove companion" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+              <input id="companion" type="file" accept="image/png,image/webp" hidden>
+            </div>
+          </div>
+          <p class="hint">PNG or WebP with transparency · Up to 6 MB each</p>
+        </section>
+        <section id="usage">
+          <div class="row"><h2><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16V9m5 7V5m5 11v-5"/></svg> Usage</h2><span class="badge" id="source">No data</span></div>
+          <p id="summary">Add your stats manually or read your account usage to get started.</p>
+          <button id="refresh"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4v6h-6M3 20v-6h6M21 10a9 9 0 0 0-16-4M3 14a9 9 0 0 0 16 4"/></svg> <span>Read account usage</span></button>
+          <div class="pair">
+            <button id="manual"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4"/></svg> Manual entry</button>
+            <button id="json"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H6v6l-3 3 3 3v6h3M15 3h3v6l3 3-3 3v6h-3"/></svg> Import JSON</button>
+          </div>
+          <button id="mode" class="link" hidden></button>
+          <button id="refreshExport" class="link">Refresh &amp; export account PNGs</button>
+          <dl id="metrics" hidden></dl>
+          <p class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 12l3 3 5-6"/></svg><span>Account reads use official Codex services. The editor keeps images and stats on your device and sends nothing to maintainers.</span></p>
+        </section>
+      </aside>
+      <div class="canvas">
+        <section class="preview">
+          <div class="row">
+            <h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></svg> Live preview</h2>
+            <div data-key="theme" class="segments" role="group" aria-label="Theme">
+              <button data-value="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 15a9 9 0 0 1-11-11A9 9 0 1 0 20 15Z"/></svg> Dark</button>
+              <button data-value="light"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2"/></svg> Light</button>
+            </div>
+          </div>
+          <div class="stage"><img id="preview" alt="Preview of the profile card" hidden></div>
+          <div class="row under">
+            <span id="size">Preparing preview…</span>
+            <button id="details" class="link" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.5"/></svg> Usage details</button>
+          </div>
+        </section>
+        <section class="format">
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M10 10v11"/></svg> Card settings</h2>
+          <div class="options">
+            <div>Layout
+              <div data-key="layout" class="segments" role="group" aria-label="Layout">
+                <button data-value="classic">Classic 4</button>
+                <button data-value="five">Classic 5</button>
+                <button data-value="detailed">Detailed 5</button>
+              </div>
+            </div>
+            <div>Heatmap
+              <div data-key="weeks" class="segments" role="group" aria-label="Heatmap duration">
+                <button data-value="26">26 weeks</button>
+                <button data-value="52">52 weeks</button>
+              </div>
+            </div>
+            <div>PNG scale
+              <div data-key="scale" class="segments" role="group" aria-label="PNG scale">
+                <button data-value="1" title="Original size">1×</button>
+                <button data-value="2" title="High resolution">2×</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="row"><span>Unofficial community project · Independent of OpenAI</span><span>Local editor &nbsp; / &nbsp; v1.0.0</span></footer>
+  </div>
+  <dialog id="manualDialog" aria-labelledby="manualDialog-heading">
+    <div class="row"><h2 id="manualDialog-heading">Manual entry</h2><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <p>Transcribe the visible fields of a screenshot. Leave unknown values blank. Use Import JSON for daily data.</p>
+    <form id="manualForm" novalidate>
+      <label>Capture date<input name="capturedAt" placeholder="YYYY-MM-DD" maxlength="10" required></label>
+      <label>Lifetime tokens<input name="lifetimeTokens" placeholder="Whole number or 1.2B"></label>
+      <label>Peak tokens<input name="peakDailyTokens" placeholder="Highest daily count"></label>
+      <label>Longest task<input name="longestRunningTurnSec" placeholder="Seconds or 26h 10m"></label>
+      <div class="pair">
+        <label>Longest streak<input name="longestStreakDays" placeholder="Days"></label>
+        <label>Current streak<input name="currentStreakDays" placeholder="Days"></label>
+      </div>
+      <p id="preserve" hidden>Existing manual daily entries will be preserved. Use Import JSON to replace them.</p>
+      <button class="primary">Apply manual data</button>
+    </form>
+    <p class="problem" role="alert" hidden></p>
+  </dialog>
+  <dialog id="jsonDialog" aria-labelledby="jsonDialog-heading">
+    <div class="row"><h2 id="jsonDialog-heading">Import JSON</h2><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <p>Paste a dated summary or open a local file. This replaces your manual data and keeps the account snapshot separate.</p>
+    <button id="openFile">Choose JSON file</button>
+    <input type="file" id="jsonFile" accept=".json,application/json" hidden>
+    <label>Usage JSON<textarea id="jsonText" spellcheck="false" rows="13"></textarea></label>
+    <button id="applyJSON" class="primary">Import as manual data</button>
+    <p class="problem" role="alert" hidden></p>
+  </dialog>
+  <dialog id="dataDialog" aria-labelledby="dataDialog-heading">
+    <div class="row"><h2 id="dataDialog-heading">Usage details</h2><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <dl id="raw"></dl><p>Missing values appear as a dash. Abbreviations from screenshots are approximate. Daily counts retain their original dates.</p>
+    <p class="problem" role="alert" hidden></p>
+  </dialog>
+  <dialog id="resetDialog" aria-labelledby="resetDialog-heading">
+    <div class="row"><h2 id="resetDialog-heading">Reset to defaults?</h2><button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <p>This removes both saved snapshots, profile settings and uploaded images from the editor. Previously exported PNGs stay on disk.</p>
+    <div class="pair"><button class="close">Cancel</button><button id="confirm" class="danger">Reset to defaults</button></div>
+    <p class="problem" role="alert" hidden></p>
+  </dialog>
+</body>
+</html>

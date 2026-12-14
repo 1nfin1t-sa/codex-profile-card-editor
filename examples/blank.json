@@ -1,0 +1,12 @@
+{
+  "capturedAt": "",
+  "summary": {
+    "lifetimeTokens": null,
+    "peakDailyTokens": null,
+    "longestRunningTurnSec": null,
+    "longestStreakDays": null,
+    "currentStreakDays": null
+  },
+  "dailyUsageBuckets": [],
+  "dailyLevels": []
+}

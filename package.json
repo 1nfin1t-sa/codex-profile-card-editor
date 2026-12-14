@@ -1,0 +1,21 @@
+{
+  "name": "codex-profile-card-editor",
+  "version": "1.0.0",
+  "description": "Local, customizable Codex usage cards with PNG export.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "start": "node cli.js start",
+    "stop": "node cli.js stop",
+    "export": "node cli.js export",
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/check.js",
+    "demo": "node scripts/demo.js",
+    "test:browser": "node scripts/browser.js",
+    "audit:tree": "node scripts/audit.js"
+  },
+  "dependencies": { "@napi-rs/canvas": "1.0.2" },
+  "devDependencies": { "playwright-core": "1.63.0" }
+}
