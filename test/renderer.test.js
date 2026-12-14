@@ -80,3 +80,14 @@ test('Oversized headers, animation markers, URLs, SVG and over-limit uploads are
     await assert.rejects(normalizeImage(data),InputError)
   }
 })
+test('Repeated high-resolution renders keep each PNG valid during async encoding',async () => {
+  for (let i=0; i<6; i++) {
+    const images = await Promise.all(['classic','five','detailed'].map(layout =>
+      renderProfileCardPng(doc,{...examplePrefs,layout,scale:2,theme:i % 2 ? 'dark' : 'light'},art)))
+    for (const png of images) {
+      const image = await loadImage(png)
+      assert.equal(image.width,1996)
+      assert.ok([1224,1424].includes(image.height))
+    }
+  }
+})
